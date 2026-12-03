@@ -28,7 +28,7 @@
     g.strokeStyle='#E2E6E3';g.lineWidth=1.5;g.strokeRect(.75,.75,cw-1.5,ih+bar-1.5);
     return {c:c,ar:(ih+bar)/cw,pad:pad,cw:cw};
   }
-  function count(){return phone()?Math.max(6,Math.round(S.count/2)):S.count;}
+  function count(){return phone()?Math.max(6,Math.round(S.count*0.6)):S.count;}
   function spawn(fill){
     var r=S.spread*Math.sqrt(0.06+0.94*Math.random()),a=Math.random()*Math.PI*2;
     return {x:Math.cos(a)*r,y:Math.sin(a)*r*0.72,z:fill?2+Math.random()*(S.depth-2):S.depth*(0.9+Math.random()*0.1),s:nextS++,j:0.85+Math.random()*0.3};
@@ -42,11 +42,11 @@
   function draw(){
     ctx.clearRect(0,0,W,H);
     if(!ready||!sprites.length)return;
-    var F=(Math.min(W,H*1.4)/2)*(S.depth*0.25)/S.spread,cx=W/2,cy=H/2,ca=Math.cos(angle),sa=Math.sin(angle);
+    var F=(Math.min(W,H*1.4)/2)*(S.depth*0.25)/S.spread,cx=W/2,cy=H*(phone()?0.27:0.5),ca=Math.cos(angle),sa=Math.sin(angle);
     var order=items.slice().sort(function(a,b){return b.z-a.z;});
     for(var i=0;i<order.length;i++){
       var it=order[i],x=it.x*ca-it.y*sa,y=it.x*sa+it.y*ca,sp=sprites[it.s%sprites.length];
-      var k=F/it.z,sw=S.imageSize*k,sh=sw*sp.ar,px=cx+x*k,py=cy+y*k;
+      var k=F/it.z,sw=S.imageSize*(phone()?1.5:1)*k,sh=sw*sp.ar,px=cx+x*k,py=cy+y*k;
       if(px+sw<0||px-sw>W||py+sh<0||py-sh>H)continue;
       var al=smooth(S.depth,S.depth*0.72,it.z)*smooth(1.2,7,it.z);
       if(al<=0.01)continue;
